@@ -531,4 +531,6 @@ footer{text-align:center;padding:60px 20px 50px;display:flex;flex-direction:colu
 /* Tisky pod tričkem */
 .shop-subtitle{font-family:"Barlow Condensed","Arial Narrow",sans-serif;text-transform:uppercase;font-size:2rem;letter-spacing:.02em;color:#fff;margin:48px 0 6px}
 .shop-subtext{color:#b9bac0;margin:0 0 20px}
-.shop-subgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.shop-subgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media (max-width:860px){.shop-subgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.shop-subgrid{grid-template-columns:minmax(0,1fr)}}

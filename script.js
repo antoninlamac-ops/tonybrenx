@@ -43,7 +43,7 @@ const PRESALE = {
 };
 
 // Které produkty jsou v Kolekci vidět. Ostatní zůstávají v katalogu, ale schované.
-const SHOP_VISIBLE = ['c1', 'p1', 'p2', 'p3', 'p4'];
+const SHOP_VISIBLE = ['c1', 'p1', 'p2', 'p3'];
 // Produkt zobrazený velkým detailem nahoře; ostatní jsou pod ním jako karty
 const SHOP_FEATURED = 'c1';
 
@@ -136,7 +136,6 @@ const I18N = {
       p1: { badge: 'Fine-art tisk', title: 'Tisk č. 1', desc: 'Název, příběh a fotku tisku doplníme. Rozměry 40 × 50 cm nebo 50 × 70 cm.' },
       p2: { badge: 'Fine-art tisk', title: 'Tisk č. 2', desc: 'Název, příběh a fotku tisku doplníme. Rozměry 40 × 50 cm nebo 50 × 70 cm.' },
       p3: { badge: 'Fine-art tisk', title: 'Tisk č. 3', desc: 'Název, příběh a fotku tisku doplníme. Rozměry 40 × 50 cm nebo 50 × 70 cm.' },
-      p4: { badge: 'Fine-art tisk', title: 'Tisk č. 4', desc: 'Název, příběh a fotku tisku doplníme. Rozměry 40 × 50 cm nebo 50 × 70 cm.' },
     },
     legal: {
       terms: `
@@ -289,7 +288,6 @@ const I18N = {
       p1: { badge: 'Fine-art print', title: 'Print No. 1', desc: 'Title, story and photo coming soon. Sizes 40 × 50 cm or 50 × 70 cm.' },
       p2: { badge: 'Fine-art print', title: 'Print No. 2', desc: 'Title, story and photo coming soon. Sizes 40 × 50 cm or 50 × 70 cm.' },
       p3: { badge: 'Fine-art print', title: 'Print No. 3', desc: 'Title, story and photo coming soon. Sizes 40 × 50 cm or 50 × 70 cm.' },
-      p4: { badge: 'Fine-art print', title: 'Print No. 4', desc: 'Title, story and photo coming soon. Sizes 40 × 50 cm or 50 × 70 cm.' },
     },
     legal: {
       terms: `
@@ -442,7 +440,6 @@ const I18N = {
       p1: { badge: 'Fine-Art-Druck', title: 'Druck Nr. 1', desc: 'Titel, Geschichte und Foto folgen. Größen 40 × 50 cm oder 50 × 70 cm.' },
       p2: { badge: 'Fine-Art-Druck', title: 'Druck Nr. 2', desc: 'Titel, Geschichte und Foto folgen. Größen 40 × 50 cm oder 50 × 70 cm.' },
       p3: { badge: 'Fine-Art-Druck', title: 'Druck Nr. 3', desc: 'Titel, Geschichte und Foto folgen. Größen 40 × 50 cm oder 50 × 70 cm.' },
-      p4: { badge: 'Fine-Art-Druck', title: 'Druck Nr. 4', desc: 'Titel, Geschichte und Foto folgen. Größen 40 × 50 cm oder 50 × 70 cm.' },
     },
     legal: {
       terms: `
@@ -571,8 +568,6 @@ const PRODUCTS = [
       { key: '40x50', prices: { CZK: 890, EUR: 40 } }, { key: '50x70', prices: { CZK: 1090, EUR: 55 } }] },
   { id: 'p3', category: 'postery', variants: [
       { key: '40x50', prices: { CZK: 890, EUR: 40 } }, { key: '50x70', prices: { CZK: 1090, EUR: 55 } }] },
-  { id: 'p4', category: 'postery', variants: [
-      { key: '40x50', prices: { CZK: 890, EUR: 40 } }, { key: '50x70', prices: { CZK: 1090, EUR: 55 } }] },
 ];
 // Parametry a velikostní tabulka (cm): délka A, šířka C, rukáv H
 const PRODUCT_SPECS = {
@@ -679,7 +674,6 @@ const PRODUCT_IMAGES = {
   p1: ['/img-web/products/print-1.webp'], // DOPLNIT: fotka tisku
   p2: ['/img-web/products/print-2.webp'], // DOPLNIT: fotka tisku
   p3: ['/img-web/products/print-3.webp'], // DOPLNIT: fotka tisku
-  p4: ['/img-web/products/print-4.webp'], // DOPLNIT: fotka tisku
 };
 
 function initPresale() {
