@@ -43,7 +43,9 @@ const PRESALE = {
 };
 
 // Které produkty jsou v Kolekci vidět. Ostatní zůstávají v katalogu, ale schované.
-const SHOP_VISIBLE = ['c1'];
+const SHOP_VISIBLE = ['c1', 'p1', 'p2', 'p3', 'p4'];
+// Produkt zobrazený velkým detailem nahoře; ostatní jsou pod ním jako karty
+const SHOP_FEATURED = 'c1';
 
 const moneyFmt = new Intl.NumberFormat(CFG.locale, {
   style: 'currency',
@@ -82,6 +84,8 @@ const I18N = {
   cs: {
     alertNoPacketa: 'Knihovna Zásilkovny se ještě nenačetla.',
     sizeLabel: 'Velikost',
+    printsTitle: 'Fine-art tisky',
+    printsText: 'Moje fotky jako tisky ve dvou velikostech: 40 × 50 cm a 50 × 70 cm.',
     shareLabel: 'Sdílet produkt',
     shareCopied: 'Odkaz na produkt zkopírován',
     stockSold: 'Prodáno {sold} z {limit} ks',
@@ -121,7 +125,7 @@ const I18N = {
     withdrawTitle: 'Odstoupení od smlouvy',
     withdrawLabels: { vs: 'Číslo objednávky (VS) *', name: 'Jméno a příjmení *', email: 'E-mail *', account: 'Číslo účtu pro vrácení peněz *' },
     legalTitles: { terms: 'Obchodní podmínky', privacy: 'Ochrana soukromí (GDPR)' },
-    variants: { S: 'S', M: 'M', L: 'L', XL: 'XL', XXL: 'XXL', univ: 'Univerzální velikost (Nastavitelný snap)', A3: 'A3 (30x42 cm)', A2: 'A2 (42x59 cm)' },
+    variants: { S: 'S', M: 'M', L: 'L', XL: 'XL', XXL: 'XXL', univ: 'Univerzální velikost (Nastavitelný snap)', A3: 'A3 (30x42 cm)', A2: 'A2 (42x59 cm)', '40x50': '40 × 50 cm', '50x70': '50 × 70 cm' },
     products: {
       c1: { badge: 'Předobjednávka', title: 'Tee „Creative Chaos“', desc: 'Unisex oversize triko s mojí street fotkou. Výlohu Potravin Štros na Strossmayerově náměstí v Praze jsem potkal při zimním focení street fotek, chytla mě na první pohled, tak jsem ji vyfotil a upravil pod názvem Creative Chaos. Limitovaná edice 50 kusů. Barva černá, velikosti S až XXL. V předobjednávce za 690 Kč, potom za plnou cenu 890 Kč.' },
       t1: { badge: 'Heavy 240g', title: 'Tee „REVÍR“ Black', desc: 'Oversized střih z prémiové těžké 100% bavlny (240 g/m²). Černobílý sítotisk s vysokou trvanlivostí. Vyrobeno pro každodenní street nošení.' },
@@ -129,10 +133,10 @@ const I18N = {
       t3: { badge: 'Boxy Fit', title: 'Tee „RAW ATMOSPHERE“', desc: 'Pevný límec, spadlá ramena a autorský print nočního města. Gramáž 220g.' },
       m1: { badge: '[DOPLNIT]', title: '[DOPLNIT NÁZEV MIKINY]', desc: '[DOPLNIT POPIS MIKINY]' },
       h1: { badge: '3D Výšivka', title: 'SnapBack „TB SIGNATURE“', desc: 'Klasický 6-panel střih, matná černá, zelený spodek kšiltu a precizní 3D výšivka loga Tony Brenx.' },
-      p1: { badge: 'Archival Matte', title: 'Poster „URBAN SHADOW“', desc: 'Černobílý kontrastní tisk ze sokolovských ulic. Hluboká černá barva na archivním matném papíře 250g.' },
-      p2: { badge: 'Fine-Art', title: 'Poster „NOCTURNAL DRIFT“', desc: 'Filmový frame z nočního natáčení s mlžnou atmosférou. Vysoké rozlišení a jemné analogové zrno.' },
-      p3: { badge: '310g Print', title: 'Poster „VINTAGE FLARE“', desc: 'Charakteristický swirl bokeh focený vintage sklem Helios 44-2 na plném full-frame snímači.' },
-      p4: { badge: 'Limitovaná Edice', title: 'Poster „REVÍR KRUŠNOHOŘÍ“', desc: 'Industriální krajina Krušných hor pod těžkými mraky. Ručně signováno autorem na rubu.' },
+      p1: { badge: 'Fine-art tisk', title: 'Tisk č. 1', desc: 'Název, příběh a fotku tisku doplníme. Rozměry 40 × 50 cm nebo 50 × 70 cm.' },
+      p2: { badge: 'Fine-art tisk', title: 'Tisk č. 2', desc: 'Název, příběh a fotku tisku doplníme. Rozměry 40 × 50 cm nebo 50 × 70 cm.' },
+      p3: { badge: 'Fine-art tisk', title: 'Tisk č. 3', desc: 'Název, příběh a fotku tisku doplníme. Rozměry 40 × 50 cm nebo 50 × 70 cm.' },
+      p4: { badge: 'Fine-art tisk', title: 'Tisk č. 4', desc: 'Název, příběh a fotku tisku doplníme. Rozměry 40 × 50 cm nebo 50 × 70 cm.' },
     },
     legal: {
       terms: `
@@ -233,6 +237,8 @@ const I18N = {
   en: {
     alertNoPacketa: 'The Packeta library has not loaded yet.',
     sizeLabel: 'Size',
+    printsTitle: 'Fine-art prints',
+    printsText: 'My photos as prints in two sizes: 40 × 50 cm and 50 × 70 cm.',
     shareLabel: 'Share product',
     shareCopied: 'Product link copied',
     stockSold: '{sold} of {limit} sold',
@@ -272,7 +278,7 @@ const I18N = {
     withdrawTitle: 'Withdrawal from contract',
     withdrawLabels: { vs: 'Order number (VS) *', name: 'Full name *', email: 'Email *', account: 'Bank account (IBAN) for refund *' },
     legalTitles: { terms: 'Terms and conditions', privacy: 'Privacy (GDPR)' },
-    variants: { S: 'S', M: 'M', L: 'L', XL: 'XL', XXL: 'XXL', univ: 'One size (adjustable snap)', A3: 'A3 (30x42 cm)', A2: 'A2 (42x59 cm)' },
+    variants: { S: 'S', M: 'M', L: 'L', XL: 'XL', XXL: 'XXL', univ: 'One size (adjustable snap)', A3: 'A3 (30x42 cm)', A2: 'A2 (42x59 cm)', '40x50': '40 × 50 cm', '50x70': '50 × 70 cm' },
     products: {
       c1: { badge: 'Pre-order', title: 'Tee „Creative Chaos“', desc: 'Unisex oversized tee with my street photo. I came across the Potraviny Štros shop window on Strossmayer Square in Prague while shooting street photos in winter. It caught my eye straight away, so I shot it and edited it under the name Creative Chaos. Limited edition of 50. Black, sizes S to XXL.' },
       t1: { badge: 'Heavy 240g', title: 'Tee „REVÍR“ Black', desc: 'Oversized cut made from premium heavyweight 100% cotton (240 g/m²). Black-and-white screen print built to last. Made for everyday street wear.' },
@@ -280,10 +286,10 @@ const I18N = {
       t3: { badge: 'Boxy Fit', title: 'Tee „RAW ATMOSPHERE“', desc: 'Structured collar, dropped shoulders and an original print of the night city. 220 g/m².' },
       m1: { badge: '[TO FILL]', title: '[TO FILL HOODIE NAME]', desc: '[TO FILL HOODIE DESCRIPTION]' },
       h1: { badge: '3D Embroidery', title: 'SnapBack „TB SIGNATURE“', desc: 'Classic 6-panel cut in matte black, green underside of the peak and a precise 3D embroidery of the Tony Brenx logo.' },
-      p1: { badge: 'Archival Matte', title: 'Poster „URBAN SHADOW“', desc: 'Black-and-white high-contrast print from the streets of Sokolov. Deep black on archival matte 250 g paper.' },
-      p2: { badge: 'Fine-Art', title: 'Poster „NOCTURNAL DRIFT“', desc: 'Film frame from a night shoot with a misty atmosphere. High resolution and fine analogue grain.' },
-      p3: { badge: '310g Print', title: 'Poster „VINTAGE FLARE“', desc: 'Characteristic swirl bokeh shot with a vintage Helios 44-2 lens on a full-frame sensor.' },
-      p4: { badge: 'Limited Edition', title: 'Poster „REVÍR KRUŠNOHOŘÍ“', desc: 'Industrial landscape of the Ore Mountains under heavy clouds. Hand-signed by the artist on the back.' },
+      p1: { badge: 'Fine-art print', title: 'Print No. 1', desc: 'Title, story and photo coming soon. Sizes 40 × 50 cm or 50 × 70 cm.' },
+      p2: { badge: 'Fine-art print', title: 'Print No. 2', desc: 'Title, story and photo coming soon. Sizes 40 × 50 cm or 50 × 70 cm.' },
+      p3: { badge: 'Fine-art print', title: 'Print No. 3', desc: 'Title, story and photo coming soon. Sizes 40 × 50 cm or 50 × 70 cm.' },
+      p4: { badge: 'Fine-art print', title: 'Print No. 4', desc: 'Title, story and photo coming soon. Sizes 40 × 50 cm or 50 × 70 cm.' },
     },
     legal: {
       terms: `
@@ -384,6 +390,8 @@ const I18N = {
   de: {
     alertNoPacketa: 'Die Packeta-Bibliothek wurde noch nicht geladen.',
     sizeLabel: 'Größe',
+    printsTitle: 'Fine-Art-Drucke',
+    printsText: 'Meine Fotos als Drucke in zwei Größen: 40 × 50 cm und 50 × 70 cm.',
     shareLabel: 'Produkt teilen',
     shareCopied: 'Produktlink kopiert',
     stockSold: '{sold} von {limit} verkauft',
@@ -423,7 +431,7 @@ const I18N = {
     withdrawTitle: 'Widerruf vom Vertrag',
     withdrawLabels: { vs: 'Bestellnummer (VS) *', name: 'Vor- und Nachname *', email: 'E-Mail *', account: 'Bankkonto (IBAN) für die Rückzahlung *' },
     legalTitles: { terms: 'Allgemeine Geschäftsbedingungen', privacy: 'Datenschutz (DSGVO)' },
-    variants: { S: 'S', M: 'M', L: 'L', XL: 'XL', XXL: 'XXL', univ: 'Einheitsgröße (verstellbarer Snap)', A3: 'A3 (30 x 42 cm)', A2: 'A2 (42 x 59 cm)' },
+    variants: { S: 'S', M: 'M', L: 'L', XL: 'XL', XXL: 'XXL', univ: 'Einheitsgröße (verstellbarer Snap)', A3: 'A3 (30 x 42 cm)', A2: 'A2 (42 x 59 cm)', '40x50': '40 × 50 cm', '50x70': '50 × 70 cm' },
     products: {
       c1: { badge: 'Vorbestellung', title: 'Tee „Creative Chaos“', desc: 'Unisex-Oversize-Shirt mit meinem Streetfoto. Auf das Schaufenster von Potraviny Štros am Strossmayer-Platz in Prag bin ich beim winterlichen Streetfotografieren gestoßen. Es hat mich sofort gepackt, also habe ich es fotografiert und unter dem Namen Creative Chaos bearbeitet. Limitierte Auflage von 50 Stück. Schwarz, Größen S bis XXL.' },
       t1: { badge: 'Heavy 240g', title: 'Tee „REVÍR“ Black', desc: 'Oversized-Schnitt aus hochwertiger schwerer 100 % Baumwolle (240 g/m²). Schwarz-weißer Siebdruck mit hoher Haltbarkeit. Für den täglichen Streetwear-Look gemacht.' },
@@ -431,10 +439,10 @@ const I18N = {
       t3: { badge: 'Boxy Fit', title: 'Tee „RAW ATMOSPHERE“', desc: 'Fester Kragen, tiefe Schultern und ein eigener Print einer nächtlichen Stadt. 220 g/m².' },
       m1: { badge: '[ZU ERGÄNZEN]', title: '[NAME DER MIKINA ERGÄNZEN]', desc: '[BESCHREIBUNG DER MIKINA ERGÄNZEN]' },
       h1: { badge: '3D-Stickerei', title: 'SnapBack „TB SIGNATURE“', desc: 'Klassischer 6-Panel-Schnitt in mattem Schwarz, grüne Unterseite des Schirms und präzise 3D-Stickerei des Tony-Brenx-Logos.' },
-      p1: { badge: 'Archival Matte', title: 'Poster „URBAN SHADOW“', desc: 'Schwarz-weißer kontrastreicher Druck aus den Straßen von Sokolov. Tiefes Schwarz auf archivfestem Mattpapier mit 250 g.' },
-      p2: { badge: 'Fine-Art', title: 'Poster „NOCTURNAL DRIFT“', desc: 'Filmframe aus einer Nachtaufnahme mit nebliger Atmosphäre. Hohe Auflösung und feines analoges Korn.' },
-      p3: { badge: '310g Print', title: 'Poster „VINTAGE FLARE“', desc: 'Charakteristisches Swirl-Bokeh, aufgenommen mit dem Vintage-Objektiv Helios 44-2 auf einem Vollformatsensor.' },
-      p4: { badge: 'Limitierte Edition', title: 'Poster „REVÍR KRUŠNOHOŘÍ“', desc: 'Industrielandschaft des Erzgebirges unter schweren Wolken. Auf der Rückseite vom Künstler handsigniert.' },
+      p1: { badge: 'Fine-Art-Druck', title: 'Druck Nr. 1', desc: 'Titel, Geschichte und Foto folgen. Größen 40 × 50 cm oder 50 × 70 cm.' },
+      p2: { badge: 'Fine-Art-Druck', title: 'Druck Nr. 2', desc: 'Titel, Geschichte und Foto folgen. Größen 40 × 50 cm oder 50 × 70 cm.' },
+      p3: { badge: 'Fine-Art-Druck', title: 'Druck Nr. 3', desc: 'Titel, Geschichte und Foto folgen. Größen 40 × 50 cm oder 50 × 70 cm.' },
+      p4: { badge: 'Fine-Art-Druck', title: 'Druck Nr. 4', desc: 'Titel, Geschichte und Foto folgen. Größen 40 × 50 cm oder 50 × 70 cm.' },
     },
     legal: {
       terms: `
@@ -558,13 +566,13 @@ const PRODUCTS = [
   { id: 'h1', category: 'headwear', variants: [
       { key: 'univ', prices: { CZK: 590, EUR: 29 } }] },
   { id: 'p1', category: 'postery', variants: [
-      { key: 'A3', prices: { CZK: 590, EUR: 24 } }, { key: 'A2', prices: { CZK: 840, EUR: 34 } }] },
+      { key: '40x50', prices: { CZK: 890, EUR: 40 } }, { key: '50x70', prices: { CZK: 1090, EUR: 55 } }] },
   { id: 'p2', category: 'postery', variants: [
-      { key: 'A3', prices: { CZK: 590, EUR: 24 } }, { key: 'A2', prices: { CZK: 840, EUR: 34 } }] },
+      { key: '40x50', prices: { CZK: 890, EUR: 40 } }, { key: '50x70', prices: { CZK: 1090, EUR: 55 } }] },
   { id: 'p3', category: 'postery', variants: [
-      { key: 'A3', prices: { CZK: 650, EUR: 26 } }, { key: 'A2', prices: { CZK: 900, EUR: 36 } }] },
+      { key: '40x50', prices: { CZK: 890, EUR: 40 } }, { key: '50x70', prices: { CZK: 1090, EUR: 55 } }] },
   { id: 'p4', category: 'postery', variants: [
-      { key: 'A3', prices: { CZK: 650, EUR: 26 } }, { key: 'A2', prices: { CZK: 900, EUR: 36 } }] },
+      { key: '40x50', prices: { CZK: 890, EUR: 40 } }, { key: '50x70', prices: { CZK: 1090, EUR: 55 } }] },
 ];
 // Parametry a velikostní tabulka (cm): délka A, šířka C, rukáv H
 const PRODUCT_SPECS = {
@@ -668,10 +676,10 @@ const PRODUCT_IMAGES = {
   t3: ['/img-web/foto-12.webp', '/img-web/foto-13.webp', '/img-web/foto-14.webp'],
   m1: ['/img-web/foto-1.webp'], // DOPLNIT: fotka mikiny
   h1: ['/img-web/foto-20.webp', '/img-web/foto-21.webp'],
-  p1: ['/img-web/foto-25.webp', '/img-web/foto-26.webp'],
-  p2: ['/img-web/foto-33.webp', '/img-web/foto-34.webp'],
-  p3: ['/img-web/foto-42.webp', '/img-web/foto-43.webp'],
-  p4: ['/img-web/foto-50.webp', '/img-web/foto-51.webp'],
+  p1: ['/img-web/products/print-1.webp'], // DOPLNIT: fotka tisku
+  p2: ['/img-web/products/print-2.webp'], // DOPLNIT: fotka tisku
+  p3: ['/img-web/products/print-3.webp'], // DOPLNIT: fotka tisku
+  p4: ['/img-web/products/print-4.webp'], // DOPLNIT: fotka tisku
 };
 
 function initPresale() {
@@ -1022,8 +1030,15 @@ function renderShopGrid() {
   shopGrid.innerHTML = '';
   shopGrid.classList.remove('featured');
   const visible = PRODUCTS.filter(p => SHOP_VISIBLE.includes(p.id));
-  if (visible.length === 1) {
-    renderFeatured(shopGrid, visible[0]);
+  const featuredProd = visible.find(p => p.id === SHOP_FEATURED) || (visible.length === 1 ? visible[0] : null);
+  let cardTarget = shopGrid;
+  if (featuredProd) {
+    renderFeatured(shopGrid, featuredProd);
+    const rest = visible.filter(p => p !== featuredProd);
+    if (rest.length) {
+      shopGrid.insertAdjacentHTML('beforeend', `<h3 class="shop-subtitle">${escapeHtml(t('printsTitle'))}</h3><p class="shop-subtext">${escapeHtml(t('printsText'))}</p><div class="shop-subgrid"></div>`);
+      cardTarget = shopGrid.querySelector('.shop-subgrid');
+    }
     const target = location.hash.slice(1);
     if (target && target === (PRODUCT_SLUG[visible[0].id] || '') && !renderShopGrid._jumped) {
       renderShopGrid._jumped = true;
@@ -1032,9 +1047,9 @@ function renderShopGrid() {
       if (document.readyState === 'complete') setTimeout(jump, 150);
       else window.addEventListener('load', () => setTimeout(jump, 150), { once: true });
     }
-    return;
+    if (cardTarget === shopGrid) return;
   }
-  PRODUCTS.filter(p => SHOP_VISIBLE.includes(p.id)).forEach(prod => {
+  visible.filter(p => p !== featuredProd).forEach(prod => {
     const text = productText(prod.id);
     const card = document.createElement('div');
     card.className = 'product-card';
@@ -1043,7 +1058,7 @@ function renderShopGrid() {
 
     const selectHtml = prod.variants.length > 1
       ? `<select class="product-select" aria-label="${escapeHtml(text.title)}">
-          ${prod.variants.map((v, i) => `<option value="${escapeHtml(v.key)}" ${i === 1 ? 'selected' : ''}>${escapeHtml(variantLabel(v.key))}</option>`).join('')}
+          ${prod.variants.map((v, i) => `<option value="${escapeHtml(v.key)}" ${i === (prod.variants.length > 2 ? 1 : 0) ? 'selected' : ''}>${escapeHtml(variantLabel(v.key))}</option>`).join('')}
         </select>`
       : '';
 
@@ -1054,7 +1069,7 @@ function renderShopGrid() {
       </div>
       <div class="product-info">
         <h3 class="product-title">${escapeHtml(text.title)}</h3>
-        <p class="product-desc">${escapeHtml(text.desc.substring(0, 75))}...</p>
+        <p class="product-desc">${escapeHtml(text.desc.length > 80 ? text.desc.substring(0, 75).replace(/[\s.,;:]+$/, '') + '…' : text.desc)}</p>
         <div class="product-meta">
           <span class="product-price">${priceHtml(prod)}</span>
           ${selectHtml}
@@ -1063,7 +1078,7 @@ function renderShopGrid() {
         <button type="button" class="btn-buy"${stockLeft(prod.id) <= 0 ? ' disabled' : ''}>${escapeHtml(stockLeft(prod.id) <= 0 ? t('soldOut') : t('addToCart'))}</button>
       </div>
     `;
-    shopGrid.appendChild(card);
+    cardTarget.appendChild(card);
   });
 }
 
@@ -1073,7 +1088,18 @@ function initShopGrid() {
   renderShopGrid();
   // Jeden produkt: filtry kategorií nemají smysl
   const filters = document.querySelector('.shop-filters');
-  if (filters && SHOP_VISIBLE.length < 2) filters.style.display = 'none';
+  if (filters && (SHOP_VISIBLE.length < 2 || SHOP_FEATURED)) filters.style.display = 'none';
+
+  // Cena na kartě podle zvolené velikosti
+  shopGrid.addEventListener('change', e => {
+    const sel = e.target.closest('.product-select');
+    const card = sel && sel.closest('.product-card');
+    if (!card) return;
+    const prod = findProduct(card.dataset.pid);
+    const variant = prod && prod.variants.find(v => v.key === sel.value);
+    const price = card.querySelector('.product-price');
+    if (variant && price) price.textContent = formatMoney(unitPrice(prod, variant));
+  });
 
   // Delegace událostí místo inline onclick (kvůli CSP)
   shopGrid.addEventListener('click', e => {
