@@ -134,6 +134,24 @@
 }
 </script>
 
+<!-- Google tag (gtag.js) - Google Ads AW-18520429728.
+     Consent mode: bez souhlasu z cookie lišty jsou reklamní a analytické cookies zakázané. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var ok = false;
+    try { ok = localStorage.getItem('tb_consent') === 'accepted'; } catch (e) {}
+    var v = ok ? 'granted' : 'denied';
+    gtag('consent', 'default', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18520429728"></script>
+<script>
+  gtag('js', new Date());
+
+  gtag('config', 'AW-18520429728');
+</script>
 </head>
 <body>
 <div class="bg-photo-layer"></div>
@@ -520,7 +538,7 @@
 </button>
 
 <div id="consent-banner" class="consent-banner" role="region" aria-label="Souhlas s cookies" hidden>
-  <p>Měření návštěvnosti (Google Analytics) se spustí jen s tvým souhlasem. Bez něj se analytické cookies nenačtou. Více v <a href="#" data-legal="privacy">zásadách zpracování</a>.</p>
+  <p>Měření návštěvnosti a reklamy (Google Analytics, Google Ads) používá cookies jen s tvým souhlasem. Bez něj se analytické ani reklamní cookies neukládají. Více v <a href="#" data-legal="privacy">zásadách zpracování</a>.</p>
   <div class="consent-actions">
     <button type="button" class="btn" data-consent="rejected">Odmítnout</button>
     <button type="button" class="btn btn-primary" data-consent="accepted">Přijmout</button>
