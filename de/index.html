@@ -88,6 +88,24 @@
 }
 </script>
 
+<!-- Google tag (gtag.js) - Google Ads AW-18520429728.
+     Consent mode: bez souhlasu z cookie lišty jsou reklamní a analytické cookies zakázané. -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  (function () {
+    var ok = false;
+    try { ok = localStorage.getItem('tb_consent') === 'accepted'; } catch (e) {}
+    var v = ok ? 'granted' : 'denied';
+    gtag('consent', 'default', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+  })();
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18520429728"></script>
+<script>
+  gtag('js', new Date());
+
+  gtag('config', 'AW-18520429728');
+</script>
 </head>
 <body>
 <div class="bg-photo-layer"></div>
@@ -388,7 +406,7 @@
 </button>
 
 <div id="consent-banner" class="consent-banner" role="region" aria-label="Cookie-Einwilligung" hidden>
-  <p>Die Reichweitenmessung (Google Analytics) startet nur mit deiner Einwilligung. Ohne sie werden keine Analyse-Cookies geladen. Mehr dazu in den <a href="#" data-legal="privacy">Datenschutzhinweisen</a>.</p>
+  <p>Die Reichweiten- und Werbemessung (Google Analytics, Google Ads) nutzt Cookies nur mit deiner Einwilligung. Ohne sie werden keine Analyse- oder Werbe-Cookies gespeichert. Mehr dazu in den <a href="#" data-legal="privacy">Datenschutzhinweisen</a>.</p>
   <div class="consent-actions">
     <button type="button" class="btn" data-consent="rejected">Ablehnen</button>
     <button type="button" class="btn btn-primary" data-consent="accepted">Akzeptieren</button>
