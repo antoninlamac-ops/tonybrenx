@@ -196,12 +196,12 @@ h2{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700;letter-spacing:.04em;line-
   color:#fff;border-radius:6px;font-family:inherit;font-size:.78rem;outline:none;cursor:pointer;
 }
 .btn-buy{
-  width:100%;padding:8px;border-radius:8px;border:1px solid rgba(255,149,0,.5);
+  width:100%;padding:10px;border-radius:999px;border:1px solid rgba(255,149,0,.5);
   background:rgba(255,149,0,.15);color:#fff;font-family:"Barlow Condensed",sans-serif;
   font-weight:700;letter-spacing:.08em;font-size:.9rem;text-transform:uppercase;cursor:pointer;
   transition:all .2s ease;display:flex;align-items:center;justify-content:center;gap:6px;
 }
-.btn-buy:hover{background:#ff9500;color:#0a0a0b;box-shadow:0 0 16px rgba(255,149,0,.6)}
+.btn-buy:hover{background:rgba(255,149,0,.3);border-color:rgba(255,149,0,.8);color:#fff;box-shadow:0 0 24px rgba(255,149,0,.35)}
 
 /* Plovoucí košík */
 #cart-floating-btn{
@@ -547,8 +547,7 @@ footer{text-align:center;padding:60px 20px 50px;display:flex;flex-direction:colu
 .g-count,.g-label{color:#9aa0a6;font-size:.9rem}
 .g-stars{display:inline-flex;gap:1px}
 .g-stars svg{width:16px;height:16px;fill:#fbbc04}
-.g-write{background:#ff9500;color:#111;font-weight:500;font-size:.9rem;padding:8px 16px;border-radius:999px;text-decoration:none}
-.g-write:hover{background:#ffad33}
+.g-write{font-size:.85rem;padding:10px 20px}
 .g-reviews{list-style:none;padding:0;columns:3 260px;column-gap:14px;text-align:left;font-family:Roboto,Arial,sans-serif}
 .g-review{break-inside:avoid;margin-bottom:14px;background:#202124;border-radius:12px;padding:16px 18px}
 .g-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
@@ -557,8 +556,7 @@ footer{text-align:center;padding:60px 20px 50px;display:flex;flex-direction:colu
 .g-meta{display:flex;align-items:center;gap:8px;color:#9aa0a6;font-size:.8rem;margin-top:2px}
 .g-meta .g-stars svg{width:13px;height:13px}
 .g-text{margin:0;color:#e8eaed;font-size:.92rem;line-height:1.5}
-.g-all{display:inline-block;margin-top:14px;color:#ff9500;font-family:Roboto,Arial,sans-serif;font-weight:500;text-decoration:none}
-.g-all:hover{text-decoration:underline}
+.g-all{margin-top:18px}
 .reviews-note{color:var(--muted);font-size:.8rem;margin-top:6px}
 @media (max-width:560px){
   .g-reviews{columns:auto;display:flex;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 16px 8px;margin:0 -16px}
