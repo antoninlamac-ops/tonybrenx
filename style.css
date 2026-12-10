@@ -527,3 +527,13 @@ footer{text-align:center;padding:60px 20px 50px;display:flex;flex-direction:colu
 .pf-share svg{width:18px;height:18px}
 .pf-share-msg{min-height:1.2em;margin:-4px 0 6px;font-size:.82rem;color:#2ecc71}
 .product-featured{scroll-margin-top:90px}
+
+/* Klienti (loga) */
+.clients{margin-top:56px;text-align:center}
+.clients-title{font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+.clients-logos{list-style:none;padding:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px 56px}
+.client-logo{display:block;width:auto;opacity:.72;transition:opacity .2s}
+.client-logo:hover{opacity:1}
+.client-logo--wide{height:30px}
+.client-logo--round{height:76px}
+@media (max-width:560px){.clients-logos{gap:22px 36px}.client-logo--wide{height:24px}.client-logo--round{height:64px}}
