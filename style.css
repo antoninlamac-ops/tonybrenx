@@ -536,4 +536,5 @@ footer{text-align:center;padding:60px 20px 50px;display:flex;flex-direction:colu
 .client-logo:hover{opacity:1}
 .client-logo--wide{height:24px}
 .client-logo--round{height:58px}
-@media (max-width:560px){.clients-logos{gap:22px 36px}.client-logo--wide{height:20px}.client-logo--round{height:48px}}
+.client-logo--mid{height:44px}
+@media (max-width:560px){.clients-logos{gap:22px 36px}.client-logo--wide{height:20px}.client-logo--round{height:48px}.client-logo--mid{height:36px}}
