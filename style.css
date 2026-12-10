@@ -531,9 +531,9 @@ footer{text-align:center;padding:60px 20px 50px;display:flex;flex-direction:colu
 /* Klienti (loga) */
 .clients{margin-top:56px;text-align:center}
 .clients-title{font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
-.clients-logos{list-style:none;padding:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px 56px}
+.clients-logos{list-style:none;padding:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:24px 48px}
 .client-logo{display:block;width:auto;opacity:.72;transition:opacity .2s}
 .client-logo:hover{opacity:1}
-.client-logo--wide{height:30px}
-.client-logo--round{height:76px}
-@media (max-width:560px){.clients-logos{gap:22px 36px}.client-logo--wide{height:24px}.client-logo--round{height:64px}}
+.client-logo--wide{height:24px}
+.client-logo--round{height:58px}
+@media (max-width:560px){.clients-logos{gap:22px 36px}.client-logo--wide{height:20px}.client-logo--round{height:48px}}
