@@ -542,8 +542,10 @@ footer{text-align:center;padding:60px 20px 50px;display:flex;flex-direction:colu
 /* Recenze z Google (vzhled Google, tmavý) */
 .reviews{margin-top:56px;text-align:center}
 .g-summary{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:10px 18px;background:#202124;border-radius:12px;padding:14px 20px;margin-bottom:22px;font-family:Roboto,Arial,sans-serif}
-.g-score{display:flex;align-items:center;gap:8px}
-.g-num{font-size:1.6rem;font-weight:500;color:#e8eaed}
+.g-score{display:flex;align-items:center;gap:14px}
+.g-num{font-size:2.2rem;font-weight:500;color:#e8eaed;line-height:1}
+.g-stars--big{gap:3px}
+.g-stars.g-stars--big svg{width:30px;height:30px}
 .g-count,.g-label{color:#9aa0a6;font-size:.9rem}
 .g-stars{display:inline-flex;gap:1px}
 .g-stars svg{width:16px;height:16px;fill:#fbbc04}
