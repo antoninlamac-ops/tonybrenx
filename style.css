@@ -538,3 +538,20 @@ footer{text-align:center;padding:60px 20px 50px;display:flex;flex-direction:colu
 .client-logo--round{height:58px}
 .client-logo--mid{height:44px}
 @media (max-width:560px){.clients-logos{gap:22px 36px}.client-logo--wide{height:20px}.client-logo--round{height:48px}.client-logo--mid{height:36px}}
+
+/* Recenze z Google */
+.reviews{margin-top:56px;text-align:center}
+.reviews-sub{color:var(--muted);font-size:.9rem;margin:-10px 0 22px}
+.review-stars{color:#ff9500;letter-spacing:2px}
+.reviews-list{list-style:none;padding:0;columns:3 260px;column-gap:16px;text-align:left}
+.reviews-list .review-card{break-inside:avoid;margin-bottom:16px}
+.review-card{background:var(--glass);border:1px solid var(--edge);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.review-card .review-stars{font-size:.85rem}
+.review-card blockquote{margin:0;font-size:.95rem;line-height:1.55;color:var(--text);flex:1}
+.review-card cite{font-style:normal;font-size:.85rem;color:var(--muted)}
+.reviews-note{color:var(--muted);font-size:.8rem;margin-top:14px}
+.reviews-link{margin-top:22px;display:inline-flex}
+@media (max-width:560px){
+  .reviews-list{columns:auto;display:flex;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px;margin:0 -16px;padding-left:16px;padding-right:16px}
+  .reviews-list .review-card{flex:0 0 82%;scroll-snap-align:center;margin-bottom:0}
+}
