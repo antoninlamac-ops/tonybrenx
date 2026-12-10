@@ -564,3 +564,16 @@ footer{text-align:center;padding:60px 20px 50px;display:flex;flex-direction:colu
   .g-reviews{columns:auto;display:flex;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 16px 8px;margin:0 -16px}
   .g-review{flex:0 0 82%;scroll-snap-align:center;margin-bottom:0}
 }
+
+/* Loga: vyvážené velikosti a rovnoměrné mezery, Izolace na mobilu na vlastním řádku */
+.clients-logos{gap:24px 44px}
+.clients-logos li{display:flex;align-items:center;justify-content:center;height:64px}
+.client-logo--wide{height:22px}
+.client-logo--round{height:60px}
+.client-logo--mid{height:42px}
+@media (max-width:560px){
+  .clients-logos{gap:18px 30px}
+  .clients-logos li{height:52px}
+  .clients-logos li:first-child{flex-basis:100%}
+  .client-logo--wide{height:20px}.client-logo--round{height:50px}.client-logo--mid{height:34px}
+}
