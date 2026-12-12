@@ -577,3 +577,15 @@ footer{text-align:center;padding:60px 20px 50px;display:flex;flex-direction:colu
   .clients-logos li:first-child{flex-basis:100%}
   .client-logo--wide{height:20px}.client-logo--round{height:50px}.client-logo--mid{height:34px}
 }
+
+/* Úvod: značka + co nabízím; rychlý kontakt (telefon, WhatsApp) */
+.hero h1{display:flex;flex-direction:column;align-items:center}
+.hero-brand{display:block}
+.hero-role{display:block;font-size:clamp(1.5rem,4.6vw,3rem);line-height:1.05;letter-spacing:.03em;color:var(--text);margin-top:14px;font-weight:600}
+.hero-contact{display:flex;gap:10px 22px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.contact-quick{display:inline-flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;font-weight:600;letter-spacing:.02em;opacity:.85;transition:opacity .2s,color .2s}
+.contact-quick:hover{opacity:1;color:#ff9500}
+.contact-quick svg{width:18px;height:18px;color:#ff9500;flex:0 0 18px}
+.footer-contact{display:flex;gap:10px 22px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+.contact-alt{color:var(--muted);margin:-6px 0 18px;display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.contact-alt-links{display:inline-flex;gap:8px 18px;flex-wrap:wrap}
