@@ -589,118 +589,161 @@ footer{text-align:center;padding:60px 20px 50px;display:flex;flex-direction:colu
 .footer-contact{display:flex;gap:10px 22px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
 .contact-alt{color:var(--muted);margin:-6px 0 18px;display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .contact-alt-links{display:inline-flex;gap:8px 18px;flex-wrap:wrap}
+
 /* =====================================================================
-   EDITORIAL B&W – nový vzhled webu (velké písmo, světlé a černé sekce,
-   ploché hrany, oranžová jen jako drobný akcent)
+   EDITORIAL – vzhled podle stylu „CUTLINE“ (vlastní provedení):
+   světlý papír, obří vycentrované nadpisy s tečkou, fotky bez rámečků,
+   drobné popisky v rozích, černá poptávka a patička s obří značkou.
+   Oranžová jen jako drobný akcent.
    ===================================================================== */
-:root{--paper:#ecebe7;--ink:#0b0b0b;--accent:#ff9500}
-body{background:var(--ink)}
+:root{--paper:#f2f2ef;--ink:#0c0c0c;--grey:#6b6b66;--line:rgba(12,12,12,.14);--accent:#ff9500}
+body{background:var(--paper);color:var(--ink)}
 .bg-photo-layer{display:none}
-main.wrap{max-width:1240px;padding:0 28px}
+main.wrap{max-width:1280px;padding:0 32px}
 
-/* Sekce přes celou šířku: pozadí kreslí ::before, obsah zůstává v .wrap */
+/* Barvy po sekcích */
 .hero,section{position:relative;isolation:isolate}
-.hero::before,section::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-1;background:var(--sec-bg,var(--ink))}
-.hero,#tvorba,#shop,#cenik{--sec-bg:var(--paper);--text:var(--ink);--muted:#55554f;--edge:rgba(11,11,11,.16);--glass:#fff;color:var(--ink)}
-#o-mne,#reference,#kontakt{--sec-bg:var(--ink);--text:#f1f1f2;--muted:#a3a39e;--edge:rgba(255,255,255,.16);--glass:#141414}
-section{padding:110px 0 100px;border-top:1px solid var(--edge)}
-
-/* Ploché panely místo skla */
+.hero::before,section::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);z-index:-1;background:var(--sec-bg,var(--paper))}
+.hero,#o-mne,#tvorba,#reference,#shop,#cenik{--sec-bg:var(--paper);--text:var(--ink);--muted:var(--grey);--edge:var(--line);--glass:#fff}
+#kontakt{--sec-bg:var(--ink);--text:#f2f2ef;--muted:#9d9d97;--edge:rgba(255,255,255,.16);--glass:#151515;color:#f2f2ef}
+section{padding:120px 0 110px;border-top:1px solid var(--edge)}
 .glass{-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;box-shadow:none;background:var(--glass);border:1px solid var(--edge)}
 
-/* Typografie */
-section h2{font-size:clamp(3.2rem,11vw,9rem);line-height:.86;font-weight:700;letter-spacing:-.005em;margin-bottom:26px;color:var(--text)}
-.lead{color:var(--muted);font-size:1.02rem;max-width:52ch;margin-bottom:44px}
+/* Nadpisy sekcí: obří, na střed, s tečkou */
+section h2{font-size:clamp(3.6rem,12.5vw,11rem);line-height:.84;font-weight:700;letter-spacing:-.01em;text-align:center;margin:0 auto 22px;color:var(--text)}
+section h2::after{content:".";color:var(--accent)}
+.lead{color:var(--muted);font-size:.95rem;max-width:46ch;margin:0 auto 56px;text-align:center}
 section h3{color:var(--text)}
 
-/* Navigace: tenká plochá lišta */
-nav,nav.glass{top:0;margin:0 auto;max-width:none;border-radius:0;padding:10px 28px;background:rgba(236,235,231,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:0;border-bottom:1px solid rgba(11,11,11,.14);box-shadow:none;--text:var(--ink);--muted:#55554f}
-nav .brand{color:var(--ink);font-size:1.15rem;letter-spacing:.18em}
-nav a{color:#55554f;border-radius:0;font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;font-weight:600}
+/* Navigace: bílá lišta, značka uprostřed */
+nav,nav.glass{position:sticky;top:0;margin:0;max-width:none;border-radius:0;padding:0 32px;height:58px;background:rgba(242,242,239,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:0;border-bottom:1px solid var(--line);box-shadow:none}
+nav .brand{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--ink);font-size:1.35rem;letter-spacing:.06em;z-index:2}
+nav .brand:hover{color:var(--ink)}
+nav .nav-links{width:100%;gap:0}
+nav a{color:var(--ink);border-radius:0;font-size:.72rem;text-transform:uppercase;letter-spacing:.14em;font-weight:600;padding:8px 10px}
 nav a:hover,nav a.on{color:var(--ink);background:transparent;box-shadow:inset 0 -2px 0 var(--accent)}
-nav .icon-social{color:#55554f}
+nav .nav-links a[hreflang="en"]{margin-left:auto}
+nav .icon-social{color:var(--ink)}
 .menu-toggle{color:var(--ink)}
 @media(max-width:860px){
-  nav{padding:10px 18px}
-  .nav-links{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(11,11,11,.14);border-radius:0;box-shadow:0 20px 40px rgba(0,0,0,.18);top:100%}
-  .nav-links a{color:var(--ink)}
+  nav,nav.glass{padding:0 16px}
+  nav .brand{font-size:1.2rem}
+  .nav-links{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:0 24px 40px rgba(0,0,0,.12);top:100%}
+  nav .nav-links a{font-size:.95rem;padding:12px 10px}
+  nav .nav-links a[hreflang="en"]{margin-left:0}
 }
 
-/* Tlačítka: hranatá, černá na světlé, bílá na tmavé */
-.btn{border-radius:0;background:transparent;border:1px solid var(--text);color:var(--text);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;letter-spacing:.12em;font-size:.86rem;padding:14px 24px}
-.btn:hover{background:var(--text);color:var(--sec-bg,var(--ink));border-color:var(--text);box-shadow:none;transform:none}
-.btn-primary{background:var(--text);color:var(--sec-bg,var(--ink));border-color:var(--text)}
-.btn-primary::after{content:"";display:inline-block;width:7px;height:7px;background:var(--accent);margin-left:12px;vertical-align:middle}
+/* Tlačítka: hranatá, malá, černá */
+.btn{border-radius:0;background:transparent;border:1px solid var(--text);color:var(--text);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;letter-spacing:.14em;font-size:.74rem;padding:12px 20px}
+.btn:hover{background:var(--text);color:var(--sec-bg,var(--paper));border-color:var(--text);box-shadow:none;transform:none}
+.btn-primary{background:var(--text);color:var(--sec-bg,var(--paper));border-color:var(--text)}
+.btn-primary::after{content:"→";margin-left:10px;color:var(--accent)}
 .btn-primary:hover{background:transparent;color:var(--text);box-shadow:none}
 
-/* Úvod */
-.hero{padding:120px 0 0;min-height:auto;text-align:left;align-items:flex-start}
-.hero h1{color:var(--ink);font-size:clamp(4rem,15vw,13rem);line-height:.84;letter-spacing:-.01em;text-align:left}
-.hero p{color:#55554f;margin:28px 0 30px;max-width:42ch;text-align:left;font-size:clamp(1rem,1.6vw,1.2rem)}
-.hero-btns{justify-content:flex-start}
-.beep-indicator{background:transparent;border:1px solid rgba(11,11,11,.2);border-radius:0;margin-bottom:34px}
-.beep-text{color:var(--ink)}
-.hero::after{content:"";display:block;width:100%;aspect-ratio:16/7;margin-top:70px;background:url('img-web/bg.webp') center 35%/cover no-repeat;filter:grayscale(1) contrast(1.05)}
+/* ÚVOD */
+.hero{padding:70px 0 0;min-height:auto;text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero-meta{position:absolute;top:26px;left:0;right:0;display:flex;justify-content:space-between;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);font-weight:600}
+.beep-indicator{background:transparent;border:0;border-radius:0;margin:0 0 46px;padding:0}
+.beep-text{color:var(--grey);font-size:.68rem;letter-spacing:.22em}
+.hero h1{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
+.hero h1::before{content:"";position:absolute;left:50%;top:0;width:clamp(110px,14vw,250px);aspect-ratio:4/5;transform:translate(-50%,-7%);background:url('/img-web/large/foto-3.webp') center 20%/cover no-repeat;filter:grayscale(1) contrast(1.05);z-index:0}
+.hero-role{order:-1;position:relative;z-index:1;color:#fff;mix-blend-mode:difference;font-size:clamp(2.6rem,7.6vw,8.4rem);line-height:.86;letter-spacing:-.005em;font-weight:700;margin:0}
+.hero-brand{position:relative;z-index:1;color:var(--grey);font-size:.78rem;letter-spacing:.32em;margin-top:clamp(44px,5vw,76px);font-weight:600}
+.hero>p{color:var(--grey);margin:14px auto 26px;max-width:44ch;text-align:center;font-size:.95rem}
+.hero-btns{justify-content:center;gap:10px}
+.hero-contact{justify-content:center;margin-top:18px}
+.hero .contact-quick{color:var(--ink);font-size:.85rem}
+.hero::after{display:none}
 
-/* O mně */
-.about{padding:0;border:0;background:transparent}
-.about h2{font-size:clamp(3.2rem,11vw,9rem)}
-.about p{color:#cfcfca;font-size:clamp(1.1rem,2vw,1.45rem);line-height:1.55;max-width:60ch}
-.about strong{color:#fff}
+/* Tři velké fotky pod úvodem (Portréty / Akce / Firemní) */
+.hero-tiles{display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;gap:12px;width:100%;margin-top:70px;height:min(78vh,760px)}
+.hero-tile{position:relative;display:block;overflow:hidden;background:#111}
+.hero-tile--0{grid-row:1 / span 2}
+.hero-tile img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:transform .8s ease}
+.hero-tile:hover img{transform:scale(1.04)}
+.hero-tile span{position:absolute;left:22px;bottom:18px;right:22px;color:#fff;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;line-height:.9;font-size:clamp(1.6rem,3.6vw,3.2rem);text-align:left;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero-tile::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to top,rgba(0,0,0,.55),transparent);pointer-events:none}
+.hero-tile span{z-index:1}
 
-/* Galerie (světlá sekce) */
-.gallery{column-gap:10px}
+/* O MNĚ: velký text na střed s fotkami v textu */
+.about{padding:0;border:0;background:transparent;text-align:center}
+.about p{color:var(--ink);font-size:clamp(1.25rem,2.5vw,2.1rem);line-height:1.32;max-width:34em;margin:0 auto;font-weight:500;letter-spacing:-.01em}
+.about strong{color:var(--ink);font-weight:700}
+.pill{display:inline-block;width:2.3em;height:1.05em;border-radius:999px;background:center/cover no-repeat;vertical-align:-.12em;margin:0 .12em;filter:grayscale(1)}
+
+/* TVORBA: fotky bez rámečků, přechod do ztracena */
+.gallery{column-gap:8px}
 .gallery img{filter:none}
-.gallery a,.gallery figure,.gallery>*{border-radius:0}
-.gallery-controls .btn{min-width:200px}
+.gallery a,.gallery figure,.gallery>*{border-radius:0!important;border:0!important;box-shadow:none!important}
+.gallery-controls{position:relative}
+.gallery-controls::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:180px;background:linear-gradient(to bottom,rgba(242,242,239,0),var(--paper));pointer-events:none}
+#tvorba.expanded .gallery-controls::before{display:none}
 
-/* Reference (tmavá) */
-.clients-title{color:var(--muted);letter-spacing:.2em}
-.g-summary,.g-review{border-radius:0}
-.g-review{background:#161616;border:1px solid rgba(255,255,255,.1)}
-.g-summary{background:transparent;border:1px solid rgba(255,255,255,.16)}
+/* REFERENCE (světlá): loga tmavě, první recenze jako velký citát */
+.clients-title{color:var(--grey);letter-spacing:.22em;font-size:.68rem}
+.client-logo{filter:invert(1);opacity:.75}
+.g-summary{background:transparent;border:1px solid var(--line);border-radius:0;font-family:inherit}
+.g-num{color:var(--ink)}
+.g-reviews{font-family:inherit}
+.g-review{background:#fff;border:1px solid var(--line);border-radius:0}
+.g-name{color:var(--ink)}
+.g-text{color:#2a2a28}
+.g-reviews .g-review:first-child{column-span:all;background:transparent;border:0;text-align:center;padding:10px 0 46px;margin-bottom:24px}
+.g-reviews .g-review:first-child .g-head{justify-content:center;order:2}
+.g-reviews .g-review:first-child{display:flex;flex-direction:column}
+.g-reviews .g-review:first-child .g-text{font-size:clamp(1.25rem,2.4vw,2rem);line-height:1.3;max-width:32em;margin:0 auto 22px;color:var(--ink);font-weight:500}
+.g-reviews .g-review:first-child .g-text::before{content:"„"}
+.g-reviews .g-review:first-child .g-text::after{content:"“"}
+@media (max-width:560px){.g-reviews .g-review:first-child{flex:0 0 100%}}
 
-/* Ceník (světlý): bílé karty s tenkou linkou */
-.pricing-grid{gap:0;border-top:1px solid var(--edge);border-left:1px solid var(--edge)}
-.price-card{border-radius:0;background:#fff;border:0;border-right:1px solid var(--edge);border-bottom:1px solid var(--edge);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:34px 28px}
-.price-card h3{color:var(--ink);font-size:1.9rem}
-.price-card .price{color:var(--ink);font-size:2.2rem}
-.price-card .price::before{content:"";display:inline-block;width:8px;height:8px;background:var(--accent);margin-right:10px;vertical-align:middle}
-.price-card p{color:#55554f}
-.price-card:hover,.price-card.active-tap{background:var(--ink);box-shadow:none;border-color:var(--edge)}
-.price-card:hover h3,.price-card:hover .price,.price-card.active-tap h3,.price-card.active-tap .price{color:#fff}
-.price-card:hover p,.price-card.active-tap p{color:#bdbdb8}
+/* CENÍK: čtyři sloupce bez krabic */
+.pricing-grid{gap:0;border-top:1px solid var(--ink);border-left:0}
+.price-card{border-radius:0;background:transparent;border:0;border-right:1px solid var(--line);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:26px 22px 10px;text-align:left}
+.price-card:last-child{border-right:0}
+.price-card h3{color:var(--ink);font-size:1.05rem;letter-spacing:.14em}
+.price-card .price{color:var(--ink);font-size:clamp(2rem,3.4vw,3rem);line-height:1;margin:10px 0 16px}
+.price-card p{color:var(--grey);font-size:.9rem}
+.price-card:hover,.price-card.active-tap{background:transparent;box-shadow:none;border-color:var(--line)}
+.price-card:hover .price{color:var(--accent)}
 
-/* Obchod (světlý) */
-#shop .product-card,#shop .glass,#shop .product-featured{border-radius:0}
-#shop .product-featured,#shop .product-card{--text:#f1f1f2;--sec-bg:#111;--muted:#a3a39e;--edge:rgba(255,255,255,.14);background:#111;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#f1f1f2}
-#shop img,#shop .pf-thumb,#shop .pf-main,#shop [class*="size"],#shop .product-img-box{border-radius:0!important}
+/* OBCHOD */
+#shop .product-featured,#shop .product-card{--text:#f2f2ef;--sec-bg:#111;--muted:#9d9d97;--edge:rgba(255,255,255,.14);background:#111;border:0;border-radius:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;color:#f2f2ef}
+#shop img,#shop .pf-thumb,#shop .pf-main,#shop .pf-size,#shop .product-img-box{border-radius:0!important}
 
-/* Poptávka (tmavá) */
-.inquiry-form{border-radius:0;background:#111;border:1px solid rgba(255,255,255,.14)}
-.form-control{border-radius:0}
-#kontakt h2,#kontakt .lead,#kontakt .lead + p{text-align:left;margin-left:0}
+/* POPTÁVKA (černá) */
+#kontakt h2{text-align:left;margin-left:0}
+#kontakt .lead,#kontakt .lead + .contact-alt,#kontakt .contact-alt + p{text-align:left;margin-left:0;justify-content:flex-start}
+.inquiry-form{border-radius:0;background:transparent;border:0;border-top:1px solid rgba(255,255,255,.2);padding:34px 0 0}
+.form-control{border-radius:0;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.25)}
+.form-control:focus{border-bottom-color:var(--accent);box-shadow:none}
 
-/* Patička s obří značkou */
-footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.14);padding:70px 28px 0;overflow:hidden}
-.footer-wordmark{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;line-height:.78;font-size:calc((100vw - 64px) / 4.7);letter-spacing:-.01em;color:#f1f1f2;white-space:nowrap;margin:40px 0 -0.08em;user-select:none;text-align:center;width:100%}
+/* PATIČKA */
+footer{background:var(--ink);color:#f2f2ef;border-top:0;padding:70px 32px 0;overflow:hidden;--text:#f2f2ef}
+footer .footer-links a{color:#f2f2ef}
+.footer-wordmark{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;text-transform:uppercase;line-height:.78;font-size:calc((100vw - 64px) / 4.7);letter-spacing:-.01em;color:#f2f2ef;white-space:nowrap;margin:56px 0 -0.08em;user-select:none;text-align:center;width:100%}
 .footer-wordmark span{color:var(--accent)}
-
-/* Cookie lišta */
 .consent-banner{border-radius:0}
 
-@media(max-width:560px){
-  main.wrap{padding:0 18px}
-  section{padding:80px 0 70px}
-  .hero{padding-top:84px}
-  .hero::after{aspect-ratio:4/3;margin-top:48px}
-  .price-card{padding:26px 20px}
-}
+/* Postupné objevení nadpisů při posouvání */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
-/* Úvod obráceně (jak to Tony upravil v náhledu): velké „Fotograf a kameraman…“, pod tím menší značka */
-.hero h1{align-items:flex-start;text-align:left}
-.hero-role{order:-1;color:var(--ink);font-size:clamp(3.2rem,10.5vw,10rem);line-height:.86;letter-spacing:-.005em;margin:0;font-weight:700}
-.hero-brand{color:#55554f;font-size:clamp(1.2rem,2.6vw,2rem);line-height:1;letter-spacing:.2em;margin-top:22px}
-.hero-contact{justify-content:flex-start}
-.hero .contact-quick{color:var(--ink)}
-#kontakt .contact-alt{justify-content:flex-start}
+@media(max-width:860px){
+  .hero-tiles{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;height:auto}
+  .hero-tile--0{grid-column:1 / span 2;grid-row:auto;aspect-ratio:4/5}
+  .hero-tile--1,.hero-tile--2{aspect-ratio:3/4}
+  .pricing-grid{grid-template-columns:1fr 1fr}
+  .price-card:nth-child(2){border-right:0}
+  .price-card{border-bottom:1px solid var(--line)}
+}
+@media(max-width:560px){
+  main.wrap{padding:0 16px}
+  section{padding:84px 0 76px}
+  .hero{padding-top:64px}
+  .hero-meta{top:20px;font-size:.6rem}
+  .hero-tiles{margin-top:48px;gap:8px}
+  .hero-tile span{left:14px;bottom:12px;font-size:1.4rem}
+  .pricing-grid{grid-template-columns:1fr}
+  .price-card{border-right:0}
+}

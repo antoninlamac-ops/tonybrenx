@@ -914,6 +914,7 @@ let currentLoadedCount = 0;
 function updateButtons() {
   if (loadMoreBtn) loadMoreBtn.style.display = currentLoadedCount >= totalPhotos ? 'none' : 'inline-flex';
   if (hidePhotosBtn) hidePhotosBtn.style.display = currentLoadedCount > initialBatch ? 'inline-flex' : 'none';
+  const tv = document.getElementById('tvorba'); if (tv) tv.classList.toggle('expanded', currentLoadedCount >= totalPhotos);
 }
 
 function renderBatch(count) {
@@ -1903,3 +1904,15 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) document.querySelectorAll('nav .nav-links a:not(.external-link)').forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
 }), { rootMargin: '-45% 0px -50% 0px' });
 document.querySelectorAll('section').forEach(x => io.observe(x));
+
+
+// Postupné objevení velkých nadpisů při posouvání (editorial vzhled)
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const els = document.querySelectorAll('section h2, .hero-tile, .about p');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach((el) => { el.classList.add('reveal'); io.observe(el); });
+})();
