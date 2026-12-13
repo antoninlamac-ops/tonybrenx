@@ -578,6 +578,17 @@ footer{text-align:center;padding:60px 20px 50px;display:flex;flex-direction:colu
   .client-logo--wide{height:20px}.client-logo--round{height:50px}.client-logo--mid{height:34px}
 }
 
+/* Úvod: značka + co nabízím; rychlý kontakt (telefon, WhatsApp) */
+.hero h1{display:flex;flex-direction:column;align-items:center}
+.hero-brand{display:block}
+.hero-role{display:block;font-size:clamp(1.5rem,4.6vw,3rem);line-height:1.05;letter-spacing:.03em;color:var(--text);margin-top:14px;font-weight:600}
+.hero-contact{display:flex;gap:10px 22px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.contact-quick{display:inline-flex;align-items:center;gap:8px;color:var(--text);text-decoration:none;font-weight:600;letter-spacing:.02em;opacity:.85;transition:opacity .2s,color .2s}
+.contact-quick:hover{opacity:1;color:#ff9500}
+.contact-quick svg{width:18px;height:18px;color:#ff9500;flex:0 0 18px}
+.footer-contact{display:flex;gap:10px 22px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
+.contact-alt{color:var(--muted);margin:-6px 0 18px;display:flex;justify-content:center;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.contact-alt-links{display:inline-flex;gap:8px 18px;flex-wrap:wrap}
 /* =====================================================================
    EDITORIAL B&W – nový vzhled webu (velké písmo, světlé a černé sekce,
    ploché hrany, oranžová jen jako drobný akcent)
@@ -685,3 +696,11 @@ footer{background:var(--ink);border-top:1px solid rgba(255,255,255,.14);padding:
   .hero::after{aspect-ratio:4/3;margin-top:48px}
   .price-card{padding:26px 20px}
 }
+
+/* Úvod obráceně (jak to Tony upravil v náhledu): velké „Fotograf a kameraman…“, pod tím menší značka */
+.hero h1{align-items:flex-start;text-align:left}
+.hero-role{order:-1;color:var(--ink);font-size:clamp(3.2rem,10.5vw,10rem);line-height:.86;letter-spacing:-.005em;margin:0;font-weight:700}
+.hero-brand{color:#55554f;font-size:clamp(1.2rem,2.6vw,2rem);line-height:1;letter-spacing:.2em;margin-top:22px}
+.hero-contact{justify-content:flex-start}
+.hero .contact-quick{color:var(--ink)}
+#kontakt .contact-alt{justify-content:flex-start}
