@@ -612,3 +612,8 @@ footer{text-align:center;padding:60px 20px 50px;display:flex;flex-direction:colu
 .g-review{height:100%}
 @media (max-width:1100px){.g-reviews{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.g-reviews{display:flex;grid-auto-rows:auto}.g-review{height:auto}}
+
+/* Recenze: celý text vždy vidět, bez „Více“ */
+.g-text{display:block;-webkit-line-clamp:unset;overflow:visible}
+.g-more{display:none!important}
+.g-reviews{grid-auto-rows:auto}
