@@ -594,3 +594,22 @@ footer{text-align:center;padding:60px 20px 50px;display:flex;flex-direction:colu
 .hero-brand{font-size:clamp(1.3rem,3.4vw,2.3rem);line-height:1;letter-spacing:.16em;margin-top:18px;color:var(--muted)}
 .hero h1 .hero-area{display:block;margin-top:14px;font-size:clamp(.95rem,2.2vw,1.15rem);line-height:1.3;letter-spacing:.12em;font-weight:500;color:var(--muted)}
 .hero p.hero-sub{max-width:52ch}
+
+/* Recenze: jeden velký citát + stejně vysoké karty ve stylu webu */
+.g-featured{max-width:880px;margin:8px auto 42px;text-align:center}
+.g-featured blockquote{position:relative;margin:0;padding-top:64px;font-size:clamp(1.15rem,2.2vw,1.6rem);line-height:1.5;color:var(--text);font-weight:500}
+.g-featured blockquote::before{content:"“";position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;font-size:8rem;line-height:1;color:#ff9500}
+.g-featured figcaption{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;color:var(--muted);font-size:.95rem}
+.g-featured .g-name{color:var(--text);font-weight:600}
+.g-reviews{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;font-family:inherit}
+.g-review{margin:0;background:rgba(255,255,255,.04);border:1px solid var(--edge);border-radius:18px;padding:20px 22px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:flex;flex-direction:column}
+.g-name{color:var(--text)}
+.g-text{color:var(--text);opacity:.88;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.g-text.open{display:block;-webkit-line-clamp:unset}
+.g-more{align-self:flex-start;margin-top:8px;background:none;border:0;padding:0;color:#ff9500;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+@media (max-width:860px){.g-reviews{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){
+  .g-featured blockquote{padding-top:52px}
+  .g-featured blockquote::before{font-size:6.5rem;top:-14px}
+  .g-reviews{display:flex;grid-template-columns:none}
+}
