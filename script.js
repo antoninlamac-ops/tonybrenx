@@ -1903,3 +1903,16 @@ const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) document.querySelectorAll('nav .nav-links a:not(.external-link)').forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
 }), { rootMargin: '-45% 0px -50% 0px' });
 document.querySelectorAll('section').forEach(x => io.observe(x));
+
+// Recenze: u delších textů tlačítko Více / Méně
+(function () {
+  const lang = (document.documentElement.lang || 'cs').slice(0, 2);
+  const L = { cs: ['Více', 'Méně'], en: ['More', 'Less'], de: ['Mehr', 'Weniger'] }[lang] || ['Více', 'Méně'];
+  document.querySelectorAll('.g-review .g-text').forEach((p) => {
+    if (p.scrollHeight <= p.clientHeight + 2) return;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'g-more'; b.textContent = L[0];
+    b.addEventListener('click', () => { const o = p.classList.toggle('open'); b.textContent = o ? L[1] : L[0]; });
+    p.after(b);
+  });
+})();

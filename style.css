@@ -594,3 +594,21 @@ footer{text-align:center;padding:60px 20px 50px;display:flex;flex-direction:colu
 .hero-brand{font-size:clamp(1.3rem,3.4vw,2.3rem);line-height:1;letter-spacing:.16em;margin-top:18px;color:var(--muted)}
 .hero h1 .hero-area{display:block;margin-top:14px;font-size:clamp(.95rem,2.2vw,1.15rem);line-height:1.3;letter-spacing:.12em;font-weight:500;color:var(--muted)}
 .hero p.hero-sub{max-width:52ch}
+
+/* Recenze: stejně vysoké karty ve stylu webu */
+.g-reviews{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;font-family:inherit}
+.g-review{margin:0;background:rgba(255,255,255,.04);border:1px solid var(--edge);border-radius:18px;padding:20px 22px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:flex;flex-direction:column}
+.g-name{color:var(--text)}
+.g-text{color:var(--text);opacity:.88;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.g-text.open{display:block;-webkit-line-clamp:unset}
+.g-more{align-self:flex-start;margin-top:8px;background:none;border:0;padding:0;color:#ff9500;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer}
+@media (max-width:860px){.g-reviews{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){
+      .g-reviews{display:flex;grid-template-columns:none}
+}
+
+/* Recenze: všech 8 ve stejně velkých obdélnících (4 × 2) */
+.g-reviews{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr}
+.g-review{height:100%}
+@media (max-width:1100px){.g-reviews{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.g-reviews{display:flex;grid-auto-rows:auto}.g-review{height:auto}}
