@@ -742,7 +742,7 @@ function escapeHtml(value) {
 const CONSENT_KEY = 'tb_consent';
 const GA_ID = 'G-FH4P3QX2RQ';
 // Meta Pixel ID (Správce událostí → Zdroje dat). Dokud je prázdné, pixel se vůbec nenačte.
-const META_PIXEL_ID = '';
+const META_PIXEL_ID = '2637762680023743';
 const VISIT_PING_URL = 'https://script.google.com/macros/s/AKfycbxctDn8h7ZE472yJG_ppNO7Yy6fFOkoUBBvvPVzKR9EOHc_dJR7MAz0N6bf28fBX0fQvA/exec';
 
 function getConsent() {
