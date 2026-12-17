@@ -162,11 +162,11 @@ const I18N = {
       <h4>2. Účely a právní základ</h4>
       <p>Vyřízení poptávky nebo objednávky (plnění smlouvy nebo jednání o ní, čl. 6 odst. 1 písm. b) GDPR). Účetní a daňové povinnosti (čl. 6 odst. 1 písm. c). Ochrana webu před zneužitím formuláře (oprávněný zájem, čl. 6 odst. 1 písm. f). Měření návštěvnosti jen s tvým souhlasem (čl. 6 odst. 1 písm. a).</p>
       <h4>3. Příjemci</h4>
-      <p>Formuláře jsou zpracovávány přes Google (Google Apps Script a Google Tabulky) a Zásilkovna s.r.o. pro doručení. Web je hostován na GitHub Pages. Měření návštěvnosti provozuje Google Analytics a měření úspěšnosti reklam (odeslané poptávky) Google Ads. Cookies obou služeb se ukládají jen po přijetí souhlasu.</p>
+      <p>Formuláře jsou zpracovávány přes Google (Google Apps Script a Google Tabulky) a Zásilkovna s.r.o. pro doručení. Web je hostován na GitHub Pages. Měření návštěvnosti provozuje Google Analytics, měření úspěšnosti reklam (odeslané poptávky) Google Ads a Meta Pixel (Meta Platforms Ireland Ltd., měření reklam na Facebooku a Instagramu a jejich zobrazování návštěvníkům webu). Cookies těchto služeb se ukládají jen po přijetí souhlasu.</p>
       <h4>4. Doba uložení</h4>
       <p>Poptávky nejdéle 1 rok od poslední komunikace. Objednávky a doklady po dobu stanovenou účetními a daňovými předpisy. Údaje k odstoupení po dobu nutnou k vyřízení a doložení. Údaje z analytiky podle nastavení Google Analytics.</p>
       <h4>5. Cookies a úložiště prohlížeče</h4>
-      <p>Obsah košíku a tvoje volba souhlasu se ukládají do úložiště prohlížeče (localStorage). Jde o nezbytné údaje pro provoz webu. Analytické a reklamní cookies Google (Google Analytics, Google Ads) se uloží až po přijetí souhlasu. Bez souhlasu může Google přijmout jen anonymní signály bez cookies. Souhlas můžeš kdykoli odvolat vymazáním údajů webu v prohlížeči.</p>
+      <p>Obsah košíku a tvoje volba souhlasu se ukládají do úložiště prohlížeče (localStorage). Jde o nezbytné údaje pro provoz webu. Analytické a reklamní cookies Google (Google Analytics, Google Ads) a Meta (Meta Pixel) se uloží až po přijetí souhlasu. Bez souhlasu může Google přijmout jen anonymní signály bez cookies a Meta Pixel se vůbec nenačte. Souhlas můžeš kdykoli odvolat vymazáním údajů webu v prohlížeči.</p>
       <h4>6. Tvoje práva</h4>
       <p>Máš právo na přístup k údajům, opravu, výmaz, omezení zpracování, přenositelnost a vznést námitku. Stížnost můžeš podat u Úřadu pro ochranu osobních údajů (uoou.cz).</p>
     `,
@@ -313,11 +313,11 @@ const I18N = {
       <h4>2. Purposes and legal basis</h4>
       <p>Handling an order (performance of a contract or steps before concluding it, Art. 6(1)(b) GDPR). Accounting and tax obligations (Art. 6(1)(c)). Protecting the website against form abuse (legitimate interest, Art. 6(1)(f)). Visitor measurement only with your consent (Art. 6(1)(a)).</p>
       <h4>3. Recipients</h4>
-      <p>Forms are processed through Google (Google Apps Script and Google Sheets) and Zásilkovna s.r.o. for delivery. The website is hosted on GitHub Pages. Visitor measurement is provided by Google Analytics and ad performance measurement (sent enquiries) by Google Ads. Cookies from both are stored only after you give consent.</p>
+      <p>Forms are processed through Google (Google Apps Script and Google Sheets) and Zásilkovna s.r.o. for delivery. The website is hosted on GitHub Pages. Visitor measurement is provided by Google Analytics, ad performance measurement (sent enquiries) by Google Ads and Meta Pixel (Meta Platforms Ireland Ltd., measuring Facebook and Instagram ads and showing them to website visitors). Cookies from these services are stored only after you give consent.</p>
       <h4>4. Retention</h4>
       <p>Orders and accounting documents are kept for the period required by accounting and tax rules. Withdrawal data is kept for as long as needed to process and document it. Analytics data follows the Google Analytics settings.</p>
       <h4>5. Cookies and browser storage</h4>
-      <p>Cart contents and your consent choice are stored in the browser's local storage. This data is necessary for the website to work. Google analytics and advertising cookies (Google Analytics, Google Ads) are stored only after you accept. Without consent, Google may only receive anonymous signals without cookies. You can withdraw consent at any time by clearing the website data in your browser.</p>
+      <p>Cart contents and your consent choice are stored in the browser's local storage. This data is necessary for the website to work. Google and Meta analytics and advertising cookies (Google Analytics, Google Ads, Meta Pixel) are stored only after you accept. Without consent, Google may only receive anonymous signals without cookies and the Meta Pixel is not loaded at all. You can withdraw consent at any time by clearing the website data in your browser.</p>
       <h4>6. Your rights</h4>
       <p>You have the right of access, rectification, erasure, restriction of processing, data portability and to object. You may lodge a complaint with the Czech Office for Personal Data Protection (uoou.cz).</p>
     `,
@@ -464,11 +464,11 @@ const I18N = {
       <h4>2. Zwecke und Rechtsgrundlage</h4>
       <p>Abwicklung einer Bestellung (Erfüllung eines Vertrags oder vorvertragliche Maßnahmen, Art. 6 Abs. 1 lit. b DSGVO). Buchhaltungs- und Steuerpflichten (Art. 6 Abs. 1 lit. c). Schutz der Website vor Missbrauch des Formulars (berechtigtes Interesse, Art. 6 Abs. 1 lit. f). Reichweitenmessung nur mit deiner Einwilligung (Art. 6 Abs. 1 lit. a).</p>
       <h4>3. Empfänger</h4>
-      <p>Formulare werden über Google (Google Apps Script und Google Tabellen) und die Zásilkovna s.r.o. für die Zustellung verarbeitet. Die Website wird auf GitHub Pages gehostet. Die Reichweitenmessung erfolgt über Google Analytics, die Messung des Werbeerfolgs (gesendete Anfragen) über Google Ads. Cookies beider Dienste werden erst nach deiner Einwilligung gespeichert.</p>
+      <p>Formulare werden über Google (Google Apps Script und Google Tabellen) und die Zásilkovna s.r.o. für die Zustellung verarbeitet. Die Website wird auf GitHub Pages gehostet. Die Reichweitenmessung erfolgt über Google Analytics, die Messung des Werbeerfolgs (gesendete Anfragen) über Google Ads und das Meta-Pixel (Meta Platforms Ireland Ltd., Messung von Facebook- und Instagram-Werbung und Ausspielung an Website-Besucher). Cookies dieser Dienste werden erst nach deiner Einwilligung gespeichert.</p>
       <h4>4. Speicherdauer</h4>
       <p>Bestellungen und Buchhaltungsbelege werden so lange aufbewahrt, wie es die Buchhaltungs- und Steuervorschriften verlangen. Widerrufsdaten werden so lange gespeichert, wie es für die Abwicklung und den Nachweis nötig ist. Analysedaten richten sich nach den Einstellungen von Google Analytics.</p>
       <h4>5. Cookies und Browserspeicher</h4>
-      <p>Der Warenkorbinhalt und deine Einwilligungsentscheidung werden im lokalen Speicher deines Browsers (localStorage) abgelegt. Diese Daten sind für den Betrieb der Website notwendig. Analyse- und Werbe-Cookies von Google (Google Analytics, Google Ads) werden erst nach deiner Zustimmung gespeichert. Ohne Einwilligung erhält Google höchstens anonyme Signale ohne Cookies. Du kannst die Einwilligung jederzeit widerrufen, indem du die Website-Daten in deinem Browser löschst.</p>
+      <p>Der Warenkorbinhalt und deine Einwilligungsentscheidung werden im lokalen Speicher deines Browsers (localStorage) abgelegt. Diese Daten sind für den Betrieb der Website notwendig. Analyse- und Werbe-Cookies von Google (Google Analytics, Google Ads) und Meta (Meta-Pixel) werden erst nach deiner Zustimmung gespeichert. Ohne Einwilligung erhält Google höchstens anonyme Signale ohne Cookies und das Meta-Pixel wird gar nicht geladen. Du kannst die Einwilligung jederzeit widerrufen, indem du die Website-Daten in deinem Browser löschst.</p>
       <h4>6. Deine Rechte</h4>
       <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Beschwerden kannst du beim tschechischen Amt für den Schutz personenbezogener Daten (uoou.cz) einreichen.</p>
     `,
@@ -741,6 +741,8 @@ function escapeHtml(value) {
    Analytika (GA) ani notifikace o návštěvě se nespustí, dokud návštěvník nepřijme. */
 const CONSENT_KEY = 'tb_consent';
 const GA_ID = 'G-FH4P3QX2RQ';
+// Meta Pixel ID (Správce událostí → Zdroje dat). Dokud je prázdné, pixel se vůbec nenačte.
+const META_PIXEL_ID = '2637762680023743';
 const VISIT_PING_URL = 'https://script.google.com/macros/s/AKfycbxctDn8h7ZE472yJG_ppNO7Yy6fFOkoUBBvvPVzKR9EOHc_dJR7MAz0N6bf28fBX0fQvA/exec';
 
 function getConsent() {
@@ -764,7 +766,7 @@ function initConsent() {
     setConsent(value);
     banner.hidden = true;
     if (value === 'accepted') loadAnalytics();
-    else updateGoogleConsent(false);
+    else { updateGoogleConsent(false); revokeMetaConsent(); }
   });
 }
 
@@ -775,16 +777,36 @@ function updateGoogleConsent(granted) {
   window.gtag('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
 }
 
+// Meta Pixel: načítá se výhradně po přijetí cookies (viz loadAnalytics)
+function loadMetaPixel() {
+  if (!META_PIXEL_ID || window.fbq) return;
+  /* oficiální základní kód Meta Pixelu */
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  window.fbq('init', META_PIXEL_ID);
+  window.fbq('track', 'PageView');
+}
+
+// Odvolání souhlasu (pokud už byl pixel načtený)
+function revokeMetaConsent() {
+  try { if (typeof window.fbq === 'function') window.fbq('consent', 'revoke'); } catch (e) { /* tiše */ }
+}
+
 // Konverze Google Ads: jen po úspěšně odeslané poptávce z #kontakt
 const ADS_LEAD_EVENT = 'ads_conversion_Odesl_n_formul_e_pro_z__1';
 function trackLeadConversion() {
   try { if (typeof window.gtag === 'function') window.gtag('event', ADS_LEAD_EVENT, {}); } catch (e) { /* měření nesmí rozbít formulář */ }
+  try { if (typeof window.fbq === 'function') window.fbq('track', 'Lead'); } catch (e) { /* měření nesmí rozbít formulář */ }
 }
 
 function loadAnalytics() {
   if (window.tbAnalyticsLoaded) return;
   window.tbAnalyticsLoaded = true;
   updateGoogleConsent(true);
+  loadMetaPixel();
   // Značka Google je už načtená v <head>: GA stačí přidat jako další cíl
   if (typeof window.gtag === 'function') {
     window.gtag('config', GA_ID, { anonymize_ip: true });
